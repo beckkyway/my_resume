@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рустем Гильфанов — AI & Automation Developer</title>
+  <meta name="description" content="AI / Automation Developer. Создаю автоматизации, AI-ботов и workflow-системы на базе LLM. n8n, RAG, Agentic Workflows, MVP.">
+  <meta property="og:title" content="Рустем Гильфанов — AI & Automation Developer">
+  <meta property="og:description" content="Создаю AI-автоматизации, умных ботов и workflow-системы на базе LLM.">
+  <meta property="og:url" content="https://beckkyway.github.io">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Snake SVG — spans full document height -->
+  <svg id="snake-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="snake-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <path id="snake-path"
+          fill="none"
+          stroke="#6e54f7"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#snake-glow)"
+          opacity="0.65"/>
+  </svg>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">РГ</a>
+      <button class="nav-burger" id="nav-burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#experience">Опыт</a></li>
+        <li><a href="#github">Проекты</a></li>
+        <li><a href="#mvp">MVP</a></li>
+        <li><a href="#contact">Контакт</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge" data-animate>AI Developer · Уфа</div>
+        <h1 class="hero-name" data-animate>Рустем<br>Гильфанов</h1>
+        <div class="hero-title" data-animate>
+          <span class="typewriter" id="typewriter"></span><span class="cursor" aria-hidden="true">|</span>
+        </div>
+        <p class="hero-desc" data-animate>
+          Создаю AI-агентов, автоматизации и ботов на базе LLM.<br>
+          Вайб-кодер — разрабатываю MVP и full-stack сервисы с нуля: от идеи до деплоя.
+        </p>
+        <div class="hero-btns" data-animate>
+          <a href="#mvp" class="btn btn-primary">Смотреть проекты</a>
+          <a href="resume.pdf" download class="btn btn-secondary">Скачать резюме ↓</a>
+          <a href="https://github.com/beckkyway" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub →</a>
+        </div>
+        <div class="hero-stats" data-animate>
+          <div class="hero-stat">
+            <span class="hero-stat-num">7+</span>
+            <span class="hero-stat-label">проектов</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">10+</span>
+            <span class="hero-stat-label">API интеграций</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">1 год</span>
+            <span class="hero-stat-label">опыта</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo-wrap" data-animate>
+        <div class="hero-photo-ring" aria-hidden="true"></div>
+        <img src="images/photo.jpg" alt="Рустем Гильфанов" class="hero-photo" width="320" height="320">
+      </div>
+    </div>
+    <a href="#about" class="scroll-arrow" aria-label="Прокрутить вниз" id="scroll-arrow">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6,9 12,15 18,9"></polyline>
+      </svg>
+    </a>
+    <div class="hero-bg" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <h2 class="section-title" data-animate>Обо мне</h2>
+      <div class="about-grid">
+        <div class="about-bio" data-animate>
+          <p>AI / Automation Developer с фокусом на LLM-интеграции и автоматизацию бизнес-процессов. Проектирую workflow-автоматизации, создаю Telegram-ботов с поддержкой текста, голоса и изображений, интегрирую OpenAI GPT, Whisper и сторонние API.</p>
+          <p>Строю RAG-пайплайны и агентные архитектуры: от декомпозиции задачи до tool-calling, управления состоянием и оптимизации токенов. Умею работать с LangChain, векторными хранилищами и multi-agent логикой.</p>
+          <p>Вайб-кодер: разрабатываю сайты, веб-приложения и мобильные MVP в AI-assisted формате — от архитектуры до деплоя (React Native, Express.js, PostgreSQL, Vercel). Участвовал экспертом на хакатоне по автоматизации от Билайн.</p>
+        </div>
+        <div class="about-skills" data-animate>
+          <div class="skills-group">
+            <h3>AI / LLM</h3>
+            <div class="skills-tags">
+              <span>OpenAI GPT</span>
+              <span>Claude</span>
+              <span>Whisper</span>
+              <span>RAG</span>
+              <span>LangChain</span>
+              <span>Agentic Workflows</span>
+              <span>Embeddings</span>
+              <span>Vector Search</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h3>Automation</h3>
+            <div class="skills-tags">
+              <span>n8n</span>
+              <span>Webhooks</span>
+              <span>REST API</span>
+              <span>Google APIs</span>
+              <span>No-code</span>
+              <span>Low-code</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h3>Development</h3>
+            <div class="skills-tags">
+              <span>JavaScript</span>
+              <span>Python</span>
+              <span>Node.js</span>
+              <span>React Native</span>
+              <span>HTML / CSS</span>
+              <span>SQL</span>
+              <span>TypeScript</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h3>Tools</h3>
+            <div class="skills-tags">
+              <span>Git</span>
+              <span>Replit</span>
+              <span>Cursor</span>
+              <span>Vercel</span>
+              <span>Prisma ORM</span>
+              <span>Linux</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h3>API</h3>
+            <div class="skills-tags">
+              <span>OpenAI</span>
+              <span>OpenRouter</span>
+              <span>Telegram Bot API</span>
+              <span>Google Drive API</span>
+              <span>Google Sheets API</span>
+              <span>Google Docs API</span>
+              <span>YouTube Data API</span>
+              <span>Supabase</span>
+              <span>Spotify API</span>
+              <span>Ozon API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+  <section id="services" class="section">
+    <div class="section-inner">
+      <h2 class="section-title" data-animate>Услуги</h2>
+      <p class="section-subtitle" data-animate>Что я делаю и для кого</p>
+      <div class="services-grid">
+
+        <div class="service-card" data-animate>
+          <div class="service-icon-tag">AI</div>
+          <h3 class="service-title">AI-агенты и боты</h3>
+          <p class="service-desc">Telegram-боты с GPT, распознаванием голоса и изображений. Агентные архитектуры с разделением ролей, tool-calling и multi-step reasoning.</p>
+          <div class="service-for">Бизнес, e-commerce, HR, поддержка клиентов</div>
+        </div>
+
+        <div class="service-card" data-animate>
+          <div class="service-icon-tag">AUTO</div>
+          <h3 class="service-title">Автоматизация процессов</h3>
+          <p class="service-desc">Workflow-автоматизации на n8n: интеграции с CRM, Google Sheets / Docs / Drive, webhook-цепочки, IF/Switch-логика, REST API-пайплайны.</p>
+          <div class="service-for">Агентства, малый бизнес, маркетологи</div>
+        </div>
+
+        <div class="service-card" data-animate>
+          <div class="service-icon-tag">RAG</div>
+          <h3 class="service-title">RAG и LLM-интеграции</h3>
+          <p class="service-desc">Системы поиска по документам: векторные базы, эмбеддинги, LangChain. Подключение OpenAI / Claude / OpenRouter к вашим данным и API.</p>
+          <div class="service-for">SaaS, EdTech, корпоративные решения</div>
+        </div>
+
+        <div class="service-card" data-animate>
+          <div class="service-icon-tag">MVP</div>
+          <h3 class="service-title">MVP-разработка</h3>
+          <p class="service-desc">Full-stack продукты от идеи до деплоя: React Native мобилки, веб-приложения на Node.js + PostgreSQL, лендинги, деплой на Vercel.</p>
+          <div class="service-for">Стартапы, фаундеры, фрилансеры</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ EXPERIENCE ═══════════════════════ -->
+  <section id="experience" class="section">
+    <div class="section-inner">
+      <h2 class="section-title" data-animate>Опыт</h2>
+      <div class="timeline">
+
+        <div class="timeline-item" data-animate>
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>AI-assisted Web & Automation Developer</h3>
+              <span class="timeline-date">Сент 2025 — сейчас</span>
+            </div>
+            <div class="timeline-company">PET Проект · 7 месяцев</div>
+
+            <div class="timeline-group">
+              <div class="timeline-group-title">Автоматизации и боты</div>
+              <ul class="timeline-achievements">
+                <li>Разработал Telegram-бота с поддержкой текста, голоса и изображений — GPT + Whisper, многошаговые сценарии, состояния, retry-логика</li>
+                <li>Проектировал workflow-автоматизации: разветвлённая логика IF/Switch, маршрутизация событий, webhook- и API-интеграции</li>
+                <li>Работал с Google Drive / Sheets / Docs API: автоматизация хранения, отчётности и генерации документов</li>
+              </ul>
+            </div>
+
+            <div class="timeline-group">
+              <div class="timeline-group-title">AI / LLM</div>
+              <ul class="timeline-achievements">
+                <li>Реализовал RAG-пайплайн: загрузка → индексация → векторный поиск → LLM-ответ через LangChain</li>
+                <li>Проектировал агентные архитектуры с разделением ролей (Planner / Executor / Critic / Retriever), tool-calling, state-management</li>
+                <li>Настраивал multi-step reasoning, контроль hallucination, управление токенами и оптимизацию стоимости запросов</li>
+                <li>Подключал MCP-серверы (Model Context Protocol) для расширения возможностей AI-агентов: интеграция внешних инструментов, API и сервисов напрямую через LLM</li>
+              </ul>
+            </div>
+
+            <div class="timeline-group">
+              <div class="timeline-group-title">Vibe coding / AI-assisted разработка</div>
+              <ul class="timeline-achievements">
+                <li>Разработал iOS-приложение Wishlist App в формате AI-assisted (vibe coding): React Native + Express.js + PostgreSQL, 12+ экранов, 13 API-модулей, Prisma ORM, deep link шаринг, AI-помощник через OpenRouter</li>
+                <li>Разрабатываю сайты и MVP в AI-assisted формате: архитектура → верстка → backend → деплой (Vercel / GitHub Pages)</li>
+                <li>Использую Replit для быстрого прототипирования и проверки гипотез без локальной инфраструктуры</li>
+              </ul>
+            </div>
+
+            <div class="timeline-group">
+              <div class="timeline-group-title">Дополнительно</div>
+              <ul class="timeline-achievements">
+                <li>Участвовал экспертом на хакатоне по автоматизации от Билайн: проектирование архитектур, консультации по API и оптимизация сценариев</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ GITHUB PROJECTS ═══════════════════════ -->
+  <section id="github" class="section">
+    <div class="section-inner">
+      <h2 class="section-title" data-animate>GitHub проекты</h2>
+      <div class="filter-bar" id="filter-bar" data-animate>
+        <button class="filter-btn active" data-lang="all">Все</button>
+      </div>
+      <div class="cards-grid" id="github-grid">
+        <div class="loading-placeholder">Загрузка репозиториев<span class="loading-dots"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ MVP ═══════════════════════ -->
+  <section id="mvp" class="section">
+    <div class="section-inner">
+      <h2 class="section-title" data-animate>MVP проекты</h2>
+      <p class="section-subtitle" data-animate>Продукты, которые я создал и задеплоил</p>
+
+      <div class="mvp-grid">
+
+        <!-- Wishlist App -->
+        <div class="mvp-card" data-animate>
+          <div class="mvp-card-header">
+            <span class="mvp-badge mvp-badge--live">● Live</span>
+            <div class="mvp-stack">
+              <span>React Native</span>
+              <span>Express.js</span>
+              <span>PostgreSQL</span>
+              <span>OpenRouter API</span>
+            </div>
+          </div>
+          <h3 class="mvp-title">Wishlist App</h3>
+          <p class="mvp-problem"><strong>Проблема:</strong> Сложно организовать коллективные подарки и отслеживать пожелания друзей</p>
+          <p class="mvp-solution">Социальный сервис с вишлистами, групповыми сборами и внутренней монетной экономикой. AI-помощник по подаркам через OpenRouter. Deep link шаринг — гости резервируют товары без регистрации.</p>
+          <div class="mvp-btns">
+            <a href="https://wishlist-murex.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Demo ↗</a>
+            <a href="https://github.com/beckkyway" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Code</a>
+          </div>
+        </div>
+
+        <!-- Business Run -->
+        <div class="mvp-card" data-animate>
+          <div class="mvp-card-header">
+            <span class="mvp-badge mvp-badge--live">● Live</span>
+            <div class="mvp-stack">
+              <span>n8n</span>
+              <span>OpenAI</span>
+              <span>Webhooks</span>
+            </div>
+          </div>
+          <h3 class="mvp-title">Business Run</h3>
+          <p class="mvp-problem"><strong>Проблема:</strong> Рутинные бизнес-процессы занимают время и требуют ручного труда</p>
+          <p class="mvp-solution">MVP для автоматизации бизнес-операций: AI-обработка данных, интеграции через webhooks и модульная архитектура для масштабирования под новые задачи.</p>
+          <div class="mvp-btns">
+            <a href="https://github.com/beckkyway/mvp-business-run" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Code ↗</a>
+          </div>
+        </div>
+
+        <!-- AI Overview Gap Analysis -->
+        <div class="mvp-card" data-animate>
+          <div class="mvp-card-header">
+            <span class="mvp-badge mvp-badge--live">● Live</span>
+            <div class="mvp-stack">
+              <span>RAG Pipeline</span>
+              <span>OpenAI</span>
+              <span>SEO API</span>
+              <span>Node.js</span>
+            </div>
+          </div>
+          <h3 class="mvp-title">AI Overview Gap Analysis</h3>
+          <p class="mvp-problem"><strong>Проблема:</strong> Сложно понять, каких фактов не хватает на странице для попадания в AI Overview Google</p>
+          <p class="mvp-solution">Инструмент вводит поисковый запрос и URL страницы, извлекает AI Overview из выдачи Google, сравнивает с контентом страницы и возвращает список пробелов и рекомендаций. RAG-пайплайн: парсинг → эмбеддинги → векторный анализ → LLM-вывод.</p>
+          <div class="mvp-btns">
+            <a href="https://1test-task.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Demo ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+  <section id="contact" class="section section--contact">
+    <div class="section-inner section-inner--narrow">
+      <h2 class="section-title contact-title" data-animate>Связаться</h2>
+      <p class="contact-sub" data-animate>Открыт к новым проектам и позициям в AI / Automation</p>
+      <a href="resume.pdf" download class="btn btn-secondary contact-resume" data-animate>Скачать резюме (PDF) ↓</a>
+      <div class="contact-links" data-animate>
+        <a href="https://github.com/beckkyway" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://t.me/beckyway" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram
+        </a>
+      </div>
+      <footer class="footer" data-animate>
+        <span>© 2026 Рустем Гильфанов</span>
+        <span>Уфа · Remote</span>
+      </footer>
+    </div>
+  </section>
+
+  <script src="js/github.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

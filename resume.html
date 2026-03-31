@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Резюме — Рустем Гильфанов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #1a1a2e;
+      background: #fff;
+      padding: 48px 56px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #6e54f7;
+    }
+
+    .header-left h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0d0d1a;
+      margin-bottom: 4px;
+    }
+
+    .header-left .role {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #6e54f7;
+      letter-spacing: 0.01em;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 12px;
+      color: #555570;
+      line-height: 1.8;
+    }
+
+    .header-right a {
+      color: #6e54f7;
+      text-decoration: none;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6e54f7;
+      margin-bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── SUMMARY ── */
+    .summary p {
+      color: #3a3a5c;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exp-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0d0d1a;
+    }
+
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #6e54f7;
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: 11.5px;
+      color: #8888aa;
+      margin-bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .exp-group {
+      margin-bottom: 10px;
+    }
+
+    .exp-group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6e54f7;
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+
+    .exp-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exp-list li {
+      padding-left: 14px;
+      position: relative;
+      color: #3a3a5c;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 3px;
+    }
+
+    .exp-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #6e54f7;
+      font-size: 10px;
+      top: 3px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 24px;
+    }
+
+    .skill-group-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8888aa;
+      margin-bottom: 5px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      color: #3a3a5c;
+      background: #f7f7fc;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .project-card {
+      border: 1px solid #e8e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0d0d1a;
+      margin-bottom: 3px;
+    }
+
+    .project-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: #6e54f7;
+      margin-bottom: 5px;
+    }
+
+    .project-desc {
+      font-size: 11.5px;
+      color: #555570;
+      line-height: 1.55;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { padding: 32px 40px; }
+      @page { margin: 0; size: A4; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <h1>Рустем Гильфанов</h1>
+      <div class="role">AI &amp; Automation Developer · Vibe Coder</div>
+    </div>
+    <div class="header-right">
+      <div>Уфа · Remote</div>
+      <div><a href="mailto:gilfanow2517@gmail.com">gilfanow2517@gmail.com</a></div>
+      <div><a href="https://t.me/beckyway">t.me/beckyway</a></div>
+      <div><a href="https://github.com/beckkyway">github.com/beckkyway</a></div>
+      <div><a href="https://beckkyway.github.io">beckkyway.github.io</a></div>
+    </div>
+  </header>
+
+  <section class="section summary">
+    <div class="section-title">О себе</div>
+    <p>AI / Automation Developer с фокусом на LLM-интеграции и автоматизацию бизнес-процессов. Проектирую workflow-автоматизации, создаю Telegram-ботов с поддержкой текста, голоса и изображений, интегрирую OpenAI GPT, Whisper и сторонние API. Строю RAG-пайплайны и агентные архитектуры с tool-calling и управлением состоянием. Вайб-кодер — разрабатываю full-stack MVP от идеи до деплоя: React Native, Node.js, PostgreSQL, Vercel.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Опыт</div>
+
+    <div class="exp-header">
+      <span class="exp-title">AI-assisted Web &amp; Automation Developer</span>
+      <span class="exp-date">Сент 2025 — сейчас</span>
+    </div>
+    <div class="exp-company">PET-проекты · 7 месяцев</div>
+
+    <div class="exp-group">
+      <div class="exp-group-title">Автоматизации и боты</div>
+      <ul class="exp-list">
+        <li>Telegram-бот с GPT + Whisper: текст, голос, изображения, многошаговые сценарии, retry-логика</li>
+        <li>Workflow-автоматизации на n8n: IF/Switch-логика, маршрутизация событий, webhook- и API-интеграции</li>
+        <li>Google Drive / Sheets / Docs API: автоматизация хранения, отчётности и генерации документов</li>
+      </ul>
+    </div>
+
+    <div class="exp-group">
+      <div class="exp-group-title">AI / LLM</div>
+      <ul class="exp-list">
+        <li>RAG-пайплайн: загрузка → индексация → векторный поиск → LLM-ответ через LangChain</li>
+        <li>Агентные архитектуры: Planner / Executor / Critic / Retriever, tool-calling, state-management</li>
+        <li>MCP-серверы (Model Context Protocol): расширение AI-агентов внешними инструментами и API</li>
+      </ul>
+    </div>
+
+    <div class="exp-group">
+      <div class="exp-group-title">Vibe coding / Full-stack</div>
+      <ul class="exp-list">
+        <li>Wishlist App iOS: React Native + Express.js + PostgreSQL, 12+ экранов, 13 API-модулей, Prisma ORM, deep link шаринг, AI-помощник</li>
+        <li>MVP и сайты в AI-assisted формате: архитектура → верстка → backend → деплой (Vercel / GitHub Pages)</li>
+        <li>Эксперт на хакатоне по автоматизации от Билайн: архитектуры, API-консультации, оптимизация сценариев</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="section">
+    <div class="section-title">Навыки</div>
+    <div class="skills-grid">
+
+      <div>
+        <div class="skill-group-name">AI / LLM</div>
+        <div class="skill-tags">
+          <span class="skill-tag">OpenAI GPT</span>
+          <span class="skill-tag">Claude</span>
+          <span class="skill-tag">Whisper</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">Embeddings</span>
+          <span class="skill-tag">Agentic Workflows</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-name">Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">n8n</span>
+          <span class="skill-tag">Webhooks</span>
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">Google APIs</span>
+          <span class="skill-tag">No-code</span>
+          <span class="skill-tag">Low-code</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-name">Development</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">React Native</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-name">API</div>
+        <div class="skill-tags">
+          <span class="skill-tag">OpenRouter</span>
+          <span class="skill-tag">Telegram Bot API</span>
+          <span class="skill-tag">Supabase</span>
+          <span class="skill-tag">Google Drive API</span>
+          <span class="skill-tag">Ozon API</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-name">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Cursor</span>
+          <span class="skill-tag">Replit</span>
+          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">Prisma ORM</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Проекты</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-name">Wishlist App</div>
+        <div class="project-stack">React Native · Express.js · PostgreSQL · OpenRouter</div>
+        <div class="project-desc">Социальный сервис с вишлистами, групповыми сборами и AI-помощником по подаркам. Deep link шаринг без регистрации.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">AI Overview Gap Analysis</div>
+        <div class="project-stack">RAG Pipeline · OpenAI · Node.js · SEO API</div>
+        <div class="project-desc">Инструмент для анализа пробелов контента относительно AI Overview Google. Парсинг → эмбеддинги → векторный анализ → LLM-вывод.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">Business Run</div>
+        <div class="project-stack">n8n · OpenAI · Webhooks</div>
+        <div class="project-desc">MVP для автоматизации бизнес-операций: AI-обработка данных, webhook-интеграции, модульная архитектура.</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-name">Telegram RAG-бот</div>
+        <div class="project-stack">Python · LangChain · OpenAI · Vector DB</div>
+        <div class="project-desc">Бот с поддержкой голоса, изображений и RAG-пайплайном для ответов по базе знаний.</div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
