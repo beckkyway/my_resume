@@ -14,6 +14,7 @@
   --c-aryx: #D23C8A;
   --c-brandyx: #0C9873;
   --c-avito: #6A4DE0;
+  --c-free: #C2410C;
   --playhead: #E5372B;
   --on-clip: #FFFFFF;
 
@@ -39,6 +40,7 @@
     --c-aryx: #C93682;
     --c-brandyx: #0E8F6D;
     --c-avito: #7B62EE;
+    --c-free: #F07A3E;
     --playhead: #FF5446;
     color-scheme: dark;
   }
@@ -55,6 +57,7 @@
   --c-aryx: #C93682;
   --c-brandyx: #0E8F6D;
   --c-avito: #7B62EE;
+  --c-free: #F07A3E;
   --playhead: #FF5446;
   color-scheme: dark;
 }
@@ -486,6 +489,51 @@ img { max-width: 100%; height: auto; display: block; }
 .case-sub-when { margin-top: 0.25rem !important; font-size: 0.875rem; color: var(--muted); }
 
 /* ─────────────────────────────────────────────
+   Freelance
+───────────────────────────────────────────── */
+.free-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.free-item {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+.free-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.free-head h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.free-tag {
+  flex: none;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--c-free);
+  color: var(--c-free);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.free-what { margin-top: 0.75rem; font-weight: 500; }
+.free-item p { margin-top: 0.75rem; max-width: 36rem; }
+.free-item .side-stack { margin-top: auto; padding-top: 1.25rem; }
+.free-item a {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  text-decoration-color: var(--c-free);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ─────────────────────────────────────────────
    Side projects
 ───────────────────────────────────────────── */
 .side-list {
@@ -616,6 +664,8 @@ img { max-width: 100%; height: auto; display: block; }
   .tl-clip time { display: none; }
 
   .side-list { grid-template-columns: minmax(0, 1fr); }
+  .free-list { grid-template-columns: minmax(0, 1fr); }
+  .free-item { padding: 1.25rem; }
   .side-list li, .side-list li:nth-child(even) { padding: 1.5rem 0; border-left: 0; }
 
   .skills > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
